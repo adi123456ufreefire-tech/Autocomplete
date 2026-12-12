@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>PrefixPulse | Smart Autocomplete</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PrefixPulse home">
+        <span class="brand-mark">P</span>
+        <span>Prefix<span class="brand-accent">Pulse</span></span>
+      </a>
+      <span class="topbar-note"><span class="live-dot"></span> Trie + Max-Heap demo</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">CUSTOM AUTOCOMPLETE ENGINE</div>
+      <h1>Find the right word<br><span>as you type.</span></h1>
+      <p class="hero-copy">Explore instant prefix matching, frequency ranking, and suggestions personalized by your recent selections.</p>
+
+      <section class="search-card" aria-label="Autocomplete search">
+        <label class="search-label" for="searchInput">TRY A SEARCH</label>
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="Start typing, e.g. pro, data, or auto…"
+                 aria-label="Type a word prefix" aria-controls="suggestionList" aria-autocomplete="list">
+          <button id="clearButton" class="clear-button" type="button" aria-label="Clear search">×</button>
+        </div>
+        <div class="result-heading">
+          <span id="resultLabel">TOP 5 SUGGESTIONS</span>
+          <span id="resultMeta" class="result-meta">Waiting for input</span>
+        </div>
+        <ul id="suggestionList" class="suggestion-list" role="listbox" aria-label="Suggestions">
+          <li class="empty-state">Your suggestions will appear here.</li>
+        </ul>
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite">Type at least one character to begin.</p>
+      </section>
+
+      <section class="history-section">
+        <div class="history-title-row">
+          <div>
+            <h2>Your recent selections</h2>
+            <p>Choose a suggestion to add it to your personal history.</p>
+          </div>
+          <span class="history-tag">HASH-MAPPED USER HISTORY</span>
+        </div>
+        <div id="historyList" class="history-list">
+          <span class="history-empty">No selections yet. Try choosing a suggestion.</span>
+        </div>
+      </section>
+    </section>
+
+    <section class="details-grid" aria-label="How the engine works">
+      <article class="detail-card">
+        <div class="detail-icon trie-icon">T</div>
+        <div class="detail-kicker">PREFIX LOOKUP</div>
+        <h3>Trie data structure</h3>
+        <p>Words are stored character by character. A prefix lookup follows the prefix path, then collects matching words from that node's subtree.</p>
+      </article>
+      <article class="detail-card">
+        <div class="detail-icon heap-icon">H</div>
+        <div class="detail-kicker">TOP-5 RANKING</div>
+        <h3>Max-heap</h3>
+        <p>Matching words are placed in a max-heap. The highest-ranked item is removed first until the five best suggestions are returned.</p>
+      </article>
+      <article class="detail-card">
+        <div class="detail-icon hash-icon">#</div>
+        <div class="detail-kicker">PERSONALIZATION</div>
+        <h3>Hash table history</h3>
+        <p>A separate-chaining hash table maps each browser user ID to recently selected words. Recent selections receive a ranking boost.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>PrefixPulse · Custom Autocomplete Engine</span>
+      <span>Python · Flask · Trie · Max-Heap · Hash Table</span>
+    </footer>
+  </main>
+</body>
+</html>
